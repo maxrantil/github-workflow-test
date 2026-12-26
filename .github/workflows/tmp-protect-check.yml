@@ -1,0 +1,13 @@
+# ABOUTME: Temporary check of protect-master from maxrantil/.github PR 50
+name: Temporary Protect Check
+on:
+  push:
+    branches: ['tmp/protected-50']
+jobs:
+  protect:
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: maxrantil/.github/.github/workflows/protect-master-reusable.yml@e8cc5047398ec9811a72bf00aa5e7cec4abf99eb
+    with:
+      protected-branch: 'tmp/protected-50'
