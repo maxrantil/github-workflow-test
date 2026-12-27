@@ -5,6 +5,10 @@ on:
   pull_request:
     types: [opened, synchronize, ready_for_review]
 
+permissions:
+  contents: read
+  pull-requests: read
+
 jobs:
   session-handoff:
     uses: maxrantil/.github/.github/workflows/session-handoff-check-reusable.yml@master
