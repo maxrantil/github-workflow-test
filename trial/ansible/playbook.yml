@@ -1,0 +1,8 @@
+---
+- name: Trial
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Say ok
+      ansible.builtin.debug:
+        msg: ok

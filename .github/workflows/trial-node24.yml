@@ -1,0 +1,49 @@
+# ABOUTME: Tries the shared workflows with the updated actions
+name: Trial node24
+on:
+  pull_request:
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+jobs:
+  pre-commit-check:
+    uses: maxrantil/.github/.github/workflows/pre-commit-check-reusable.yml@chore/issue-61-update-node20-actions
+  python-test:
+    uses: maxrantil/.github/.github/workflows/python-test-reusable.yml@chore/issue-61-update-node20-actions
+    with:
+      install-command: 'uv sync'
+      test-command: 'uv run pytest'
+  terraform-validate:
+    uses: maxrantil/.github/.github/workflows/terraform-validate-reusable.yml@chore/issue-61-update-node20-actions
+    with:
+      working-directory: trial/terraform
+  ansible-lint:
+    uses: maxrantil/.github/.github/workflows/ansible-lint-reusable.yml@chore/issue-61-update-node20-actions
+    with:
+      working-directory: trial/ansible
+  commit-quality-check:
+    uses: maxrantil/.github/.github/workflows/commit-quality-check-reusable.yml@chore/issue-61-update-node20-actions
+    with:
+      cleanup-score-threshold: LOW
+  pr-body:
+    uses: maxrantil/.github/.github/workflows/pr-body-ai-attribution-check-reusable.yml@chore/issue-61-update-node20-actions
+  issue-scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: maxrantil/.github
+          ref: chore/issue-61-update-node20-actions
+          path: shared
+      - uses: actions/checkout@v7
+        with:
+          repository: actions/github-script
+          ref: v9
+          path: github-script
+      - name: Run the scripts
+        env:
+          TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: python3 trial/run_issue_scripts.py
