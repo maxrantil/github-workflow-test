@@ -14,7 +14,7 @@ defaults = {
     k: str(v.get("default", ""))
     for k, v in yaml.safe_load(Path("github-script/action.yml").read_text())["inputs"].items()
 }
-bad = "Made with " + "Clau" + "de"
+bad = "Generated " + "with " + "Clau" + "de"
 cases = [
     ("issue-ai-attribution-check", "Trial", bad, 1),
     ("issue-ai-attribution-check", "Trial", "A clean description of the problem", 0),
