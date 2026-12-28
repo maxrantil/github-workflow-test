@@ -40,7 +40,7 @@ for name, title, body, expected in cases:
 
         script = re.sub(r"\$\{\{ inputs\.([\w-]+) \}\}", value, step["with"]["script"])
         assert "${{" not in script
-        given = {**defaults, "script": script, "github-token": os.environ["TOKEN"]}
+        given = {**defaults, "debug": "false", "base-url": os.environ["GITHUB_API_URL"], "script": script, "github-token": os.environ["TOKEN"]}
         env = {**os.environ, "GITHUB_EVENT_PATH": os.path.abspath("event.json"), "GITHUB_EVENT_NAME": "issues"}
         env.update({f"INPUT_{k.upper()}": v for k, v in given.items()})
         code = code or subprocess.run(["node", "github-script/dist/index.js"], env=env, check=False).returncode
