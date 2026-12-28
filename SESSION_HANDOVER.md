@@ -32,3 +32,5 @@ Read CLAUDE.md to understand our workflow, then merge PR #120 if it is still ope
 
 **Expected scope**: PR merged and Push Validation confirmed
 ```
+
+Trial of actions/checkout v7.

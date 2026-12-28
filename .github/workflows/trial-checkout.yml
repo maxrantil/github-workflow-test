@@ -1,0 +1,45 @@
+# ABOUTME: Tries every shared workflow that checks out code with actions/checkout v7
+name: Trial checkout
+on:
+  pull_request:
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  block-ai-attribution:
+    uses: maxrantil/.github/.github/workflows/block-ai-attribution-reusable.yml@chore/issue-59-update-checkout
+    with:
+      base-branch: master
+  commit-quality-check:
+    uses: maxrantil/.github/.github/workflows/commit-quality-check-reusable.yml@chore/issue-59-update-checkout
+    with:
+      base-branch: master
+  conventional-commit-check:
+    uses: maxrantil/.github/.github/workflows/conventional-commit-check-reusable.yml@chore/issue-59-update-checkout
+    with:
+      base-branch: master
+  pre-commit-check:
+    uses: maxrantil/.github/.github/workflows/pre-commit-check-reusable.yml@chore/issue-59-update-checkout
+    with:
+      base-branch: master
+  secret-scan:
+    uses: maxrantil/.github/.github/workflows/secret-scan-reusable.yml@chore/issue-59-update-checkout
+  session-handoff-check:
+    uses: maxrantil/.github/.github/workflows/session-handoff-check-reusable.yml@chore/issue-59-update-checkout
+    with:
+      base-branch: master
+  python-test:
+    uses: maxrantil/.github/.github/workflows/python-test-reusable.yml@chore/issue-59-update-checkout
+    with:
+      install-command: 'uv sync'
+      test-command: 'uv run pytest'
+  shell-quality:
+    uses: maxrantil/.github/.github/workflows/shell-quality-reusable.yml@chore/issue-59-update-checkout
+  terraform-validate:
+    uses: maxrantil/.github/.github/workflows/terraform-validate-reusable.yml@chore/issue-59-update-checkout
+    with:
+      working-directory: trial/terraform
+  ansible-lint:
+    uses: maxrantil/.github/.github/workflows/ansible-lint-reusable.yml@chore/issue-59-update-checkout
+    with:
+      working-directory: trial/ansible
